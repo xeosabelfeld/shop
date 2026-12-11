@@ -1,0 +1,31 @@
+<x-layout title="Корзина">
+    <h1>Корзина</h1>
+
+    @forelse ($items as $item)
+        <div>
+            <h2>{{ $item['product']->name }}</h2>
+            <p>Размер: {{ $item['size'] }}</p>
+
+            <form method="POST" action="{{ route('cart.update', $item['key']) }}">
+                @csrf
+                @method('PATCH')
+                <input type="number" name="quantity" value="{{ $item['quantity'] }}" min="1" max="10">
+                <button type="submit">Обновить</button>
+            </form>
+
+            <p>{{ number_format($item['sum'], 0, ',', ' ') }} ₽</p>
+
+            <form method="POST" action="{{ route('cart.remove', $item['key']) }}">
+                @csrf
+                @method('DELETE')
+                <button type="submit">Удалить</button>
+            </form>
+        </div>
+    @empty
+        <p>Корзина пуста.</p>
+    @endforelse
+
+    @if (count($items) > 0)
+        <p>Итого: {{ number_format($total, 0, ',', ' ') }} ₽</p>
+    @endif
+</x-layout>
