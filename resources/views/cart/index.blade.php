@@ -27,5 +27,6 @@
 
     @if (count($items) > 0)
         <p>Итого: {{ $total }} ₽</p>
+        <a href="{{ route('checkout.create') }}">Оформить заказ</a>
     @endif
 </x-layout>
