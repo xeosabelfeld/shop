@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Корзина</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body>
-    <a href="{{ route('products.index') }}">← Каталог</a>
-
+<x-layout title="Корзина">
     <h1>Корзина</h1>
 
     @forelse ($items as $item)
@@ -37,5 +28,4 @@
     @if (count($items) > 0)
         <p>Итого: {{ $total }} ₽</p>
     @endif
-</body>
-</html>
+</x-layout>
