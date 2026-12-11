@@ -1,4 +1,13 @@
-<x-layout title="Корзина">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body>
+    <a href="{{ route('products.index') }}">← Каталог</a>
+
     <h1>Корзина</h1>
 
     @forelse ($items as $item)
@@ -13,7 +22,7 @@
                 <button type="submit">Обновить</button>
             </form>
 
-            <p>{{ number_format($item['sum'], 0, ',', ' ') }} ₽</p>
+            <p>{{ $item['sum'] }} ₽</p>
 
             <form method="POST" action="{{ route('cart.remove', $item['key']) }}">
                 @csrf
@@ -26,6 +35,7 @@
     @endforelse
 
     @if (count($items) > 0)
-        <p>Итого: {{ number_format($total, 0, ',', ' ') }} ₽</p>
+        <p>Итого: {{ $total }} ₽</p>
     @endif
-</x-layout>
+</body>
+</html>
