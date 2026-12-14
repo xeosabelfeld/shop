@@ -1,3 +1,26 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    body {
+        background-image:
+            linear-gradient(rgba(139, 111, 232, 0.09) 1px, transparent 1px),
+            linear-gradient(
+                90deg,
+                rgba(139, 111, 232, 0.09) 1px,
+                transparent 1px
+            );
+        background-size: 32px 32px;
+    }
+}
+
+@layer components {
+    .glow-text {
+        text-shadow: 0 0 14px rgba(139, 111, 232, 0.7);
+    }
+
+    .glow-box:hover {
+        box-shadow: 0 0 18px rgba(139, 111, 232, 0.35);
+    }
+}
