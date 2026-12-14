@@ -23,4 +23,39 @@
     .glow-box:hover {
         box-shadow: 0 0 18px rgba(139, 111, 232, 0.35);
     }
+
+    .frame-outer {
+        --cut: 14px;
+        padding: 1px;
+        background: #2b2540;
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% calc(100% - var(--cut)),
+            calc(100% - var(--cut)) 100%,
+            0 100%
+        );
+    }
+
+    .frame-inner {
+        height: 100%;
+        background: #0d0c14;
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% calc(100% - var(--cut)),
+            calc(100% - var(--cut)) 100%,
+            0 100%
+        );
+    }
+
+    .barcode {
+        height: 2.5rem;
+        opacity: 0.6;
+        background-image: repeating-linear-gradient(
+            90deg,
+            #8b6fe8 0 2px,
+            transparent 2px 5px
+        );
+    }
 }
