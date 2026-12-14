@@ -18,6 +18,8 @@
             <a href="{{ route('products.index') }}" class="hover:text-void-accent">[ shop ]</a>
         </nav>
 
+        <x-search-form class="hidden w-48 sm:block" />
+
         <div class="flex items-center gap-4">
             @auth
                 <a href="{{ route('dashboard') }}" class="hover:text-void-accent">account</a>
