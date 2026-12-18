@@ -7,6 +7,6 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
- <div class="header">gay</div>
+ <div class="header">кто прочитал тот гей</div>
 </body>
 </html>

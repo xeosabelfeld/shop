@@ -19,6 +19,7 @@ export default {
                     accent: "#8b6fe8",
                     text: "#d9d9e3",
                     muted: "#7d7a90",
+                    akane: "#93030f",
                 },
             },
             fontFamily: {

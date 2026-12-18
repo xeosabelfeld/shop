@@ -9,7 +9,7 @@
             <form method="POST" action="{{ route('cart.update', $item['key']) }}">
                 @csrf
                 @method('PATCH')
-                <input type="number" name="quantity" value="{{ $item['quantity'] }}" min="1" max="10">
+                <input type="number" name="quantity" value="{{ $item['quantity'] }}" min="1" max="10" class="bg-void-bg text-void-text focus:outline-none focus:ring-void-akane focus:border-void-akane [color-scheme:dark]">
                 <button type="submit">Обновить</button>
             </form>
 
@@ -27,6 +27,6 @@
 
     @if (count($items) > 0)
         <p>Итого: {{ $total }} ₽</p>
-        <a href="{{ route('checkout.create') }}">Оформить заказ</a>
+        <a href="{{ route('checkout.create') }}" class="block bg-void-bg text-void-text border border-void-akane rounded-lg py-2 mt-6 hover:bg-void-akane">Оформить заказ</a>
     @endif
 </x-layout>
